@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <string name="common.appname">DSub</string>
+    <string name="common.appname" translatable="false">Soyuzic</string>
     <string name="common.ok">OK</string>
     <string name="common.save">Save</string>
     <string name="common.cancel">Cancel</string>
@@ -35,11 +35,14 @@
 	<string name="button_bar.chat">Chat</string>
 
     <string name="main.welcome_title">Welcome!</string>
-    <string name="main.welcome_text">Welcome to DSub! The app is currently configured to use the Subsonic demo server. After you\'ve
-        set up your personal server (available from <b>subsonic.org</b>), please go to <b>Settings</b> and change the configuration to connect to it.</string>
-	<string name="main.about_title">About DSub</string>
-	<string name="main.about_text">Author: Scott Jackson
-		\nEmail: dsub.android@gmail.com
+    <string name="main.welcome_text">Welcome to Soyuzic! The app is currently configured to use the Navidrome demo server. Go to the <b>Settings</b> and change the configuration to your own server.
+		\n
+		\nIt's recommended to use Krovatka or Wolfius if you don't want to use non-secure HTTP.</string>
+	<string name="main.about_title">About Soyuzic</string>
+	<string name="main.about_text">Modern-ish Subsonic client for your ye olde Android devices. A fork of DSub.
+		\n
+		\nAuthor: Vladímir "veselcraft" Bárinov and contributors
+		\nOriginal author: Scott Jackson
 		\nVersion: %1$s
 		\nUsed Space: %2$s of %3$s
 		\nAvailable Space: %4$s of %5$s</string>
@@ -93,7 +96,7 @@
 	<string name="playlist.create_new">Create New</string>
 
     <string name="help.label">Help</string>
-    <string name="help.title">Welcome to DSub!</string>
+    <string name="help.title">Welcome to Soyuzic!</string>
     <string name="help.back">Back</string>
     <string name="help.close">Close</string>
     <string name="help.url">file:///android_asset/html/en/index.html</string>
@@ -202,7 +205,7 @@
 	<string name="download.downloading_title">Downloading %1$d songs</string>
 	<string name="download.downloading_summary">Current: %1$s</string>
 
-	<string name="sync.title">DSub: New media is available</string>
+	<string name="sync.title">Soyuzic: New media is available</string>
 	<string name="sync.new_podcasts">New podcasts: %s</string>
 	<string name="sync.new_playlists">New in playlists: %s</string>
 	<string name="sync.new_albums">New albums: %s</string>
@@ -238,7 +241,7 @@
 
     <string name="error.label">Error</string>
 
-    <string name="settings.title">DSub settings</string>
+    <string name="settings.title">Soyuzic settings</string>
     <string name="settings.test_connection_title">Test connection</string>
 	<string name="settings.servers_add">Add Server</string>
 	<string name="settings.servers_remove">Remove Server</string>
@@ -435,7 +438,7 @@
 
     <string name="parser.reading">Reading from server.</string>
     <string name="parser.reading_done">Reading from server. Done!</string>
-    <string name="parser.upgrade_client">Incompatible versions. Please upgrade DSub Android app.</string>
+    <string name="parser.upgrade_client">Incompatible versions. Please upgrade Soyuzic Android app.</string>
     <string name="parser.upgrade_server">Incompatible versions. Please upgrade Subsonic server.</string>
     <string name="parser.not_authenticated">Wrong username or password.</string>
     <string name="parser.not_authorized">Not authorized. Check user permissions in Subsonic server.</string>
@@ -450,10 +453,10 @@
     <string name="equalizer.enabled">Enabled</string>
     <string name="equalizer.preset">Select preset</string>
 
-	<string name="widget.4x1">DSub (4x1)</string>
-	<string name="widget.4x2">DSub (4x2)</string>
-	<string name="widget.4x3">DSub (4x3)</string>
-	<string name="widget.4x4">DSub (4x4)</string>
+	<string name="widget.4x1" translatable="false">Soyuzic (4x1)</string>
+	<string name="widget.4x2" translatable="false">Soyuzic (4x2)</string>
+	<string name="widget.4x3" translatable="false">Soyuzic (4x3)</string>
+	<string name="widget.4x4" translatable="false">Soyuzic (4x4)</string>
     <string name="widget.initial_text">Touch to select music</string>
     <string name="widget.sdcard_busy">SD card unavailable</string>
     <string name="widget.sdcard_missing">No SD card</string>

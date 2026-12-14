@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <string name="common.appname">DSub</string>
     <string name="common.ok">OK</string>
     <string name="common.save">Сохранить</string>
     <string name="common.cancel">Отмена</string>
@@ -29,12 +28,16 @@
     <string name="button_bar.playlists">Списки</string>
     <string name="button_bar.now_playing">Плеер</string>
 
-    <string name="main.welcome_title">Здравствуйте!</string>
-    <string name="main.welcome_text">Добро пожаловать в DSub! Это приложение настроено на работу с демо сервером Subsonic. После настройки Вашего персонального сервера (доступен на <b>subsonic.org</b>), пожалуйста, перейдите в <b>Настройки</b> и измените параметры для подключения.</string>
+    <string name="main.welcome_title">Привет!</string>
+    <string name="main.welcome_text">Добро пожаловать в Soyuzic! Это приложение настроено на работу с демо сервером Navidrome. Зайдите в <b>Настройки</b> и измените настройки на ваш сервер.
+		\n
+		\nРекомендуется использовать Krovatka или Wolfius, если вы не хотите использовать незащищённый HTTP.</string>
 	
-	<string name="main.about_title">О программе DSub</string>
-	<string name="main.about_text">Автор: Scott Jackson
-		\nEmail: dsub.android@gmail.com
+	<string name="main.about_title">О программе Soyuzic</string>
+	<string name="main.about_text">Современненький клиент Subsonic для вашего старенького дроида. Форк DSub.
+		\n
+		\nАвтор: Владимир "veselcraft" Баринов и контрибьюторы
+		\nОригинал создан: Скотт Джексон
 		\nВерсия: %1$s
 		\nИспользовано места: %2$s из %3$s
 		\nДоступно места: %4$s из %5$s</string>
