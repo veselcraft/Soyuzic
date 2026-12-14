@@ -15,6 +15,7 @@
 	along with Subsonic.  If not, see <http://www.gnu.org/licenses/>.
 
 	Copyright 2010 (C) Sindre Mehus
+	Copyright 2026 (C) Vladímir Bárinov
 */
 package github.daneren2005.dsub.fragments;
 
@@ -25,6 +26,7 @@ import android.widget.ArrayAdapter;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Calendar;
 
 import github.daneren2005.dsub.R;
 import github.daneren2005.dsub.service.MusicService;
@@ -48,8 +50,15 @@ public class SelectYearFragment extends SelectListFragment<Integer> {
 
 	@Override
 	public List<Integer> getObjects(MusicService musicService, boolean refresh, ProgressListener listener) throws Exception {
+		Integer currentYear = (Calendar.getInstance().get(Calendar.YEAR) / 10) * 10;
+		// fucky-hacky method to replace last digit
+
+		if (currentYear < 2020) {
+			currentYear = 2020;
+		}
+
 		List<Integer> decades = new ArrayList<Integer>();
-		for(int i = 2010; i >= 1920; i -= 10) {
+		for(int i = currentYear; i >= 1920; i -= 10) {
 			decades.add(i);
 		}
 
