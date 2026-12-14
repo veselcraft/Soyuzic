@@ -37,7 +37,7 @@
     <string name="main.welcome_title">Welcome!</string>
     <string name="main.welcome_text">Welcome to Soyuzic! The app is currently configured to use the Navidrome demo server. Go to the <b>Settings</b> and change the configuration to your own server.
 		\n
-		\nIt's recommended to use Krovatka or Wolfius if you don't want to use non-secure HTTP.</string>
+		\nIt\'s recommended to use Krovatka or Wolfius if you don\'t want to use non-secure HTTP.</string>
 	<string name="main.about_title">About Soyuzic</string>
 	<string name="main.about_text">Modern-ish Subsonic client for your ye olde Android devices. A fork of DSub.
 		\n
