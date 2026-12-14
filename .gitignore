@@ -1,9 +1,7 @@
-.classpath
-.project
-bin/*
-gen/*
-private/*
-nbandroid/*
 .idea
-subsonic-android.iml
+*.iml
+local.properties
+.gradle/
+build/
 releases/
+private/
