@@ -27,6 +27,8 @@
 
 package github.daneren2005.dsub.service.ssl;
 
+import android.util.Log;
+
 import org.apache.http.conn.ConnectTimeoutException;
 import org.apache.http.conn.scheme.HostNameResolver;
 import org.apache.http.conn.scheme.LayeredSocketFactory;
@@ -437,11 +439,20 @@ public class SSLSocketFactory implements LayeredSocketFactory {
               port,
               autoClose
         );
+        setSni(sslSocket, host);
         if (this.hostnameVerifier != null) {
             this.hostnameVerifier.verify(host, sslSocket);
         }
         // verifyHostName() didn't blowup - good!
         return sslSocket;
+    }
+
+    private static void setSni(Socket socket, String host) {
+        try {
+            socket.getClass().getMethod("setHostname", String.class).invoke(socket, host);
+        } catch (Exception e) {
+            Log.w("SSLSocketFactory", "well, shit", e);
+        }
     }
 
     @Deprecated
