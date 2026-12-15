@@ -29,8 +29,8 @@ public final class Constants {
 
     // REST protocol version and client ID.
     // Note: Keep it as low as possible to maintain compatibility with older servers.
-    public static final String REST_PROTOCOL_VERSION = "1.2.0";
-    public static final String REST_CLIENT_ID = "DSub";
+    public static final String REST_PROTOCOL_VERSION = "1.16.1";
+    public static final String REST_CLIENT_ID = "Soyuzic";
 	public static final String LAST_VERSION = "subsonic.version";
 
     // Names for intent extras.
