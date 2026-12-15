@@ -436,15 +436,15 @@ public class SubsonicFragmentActivity extends SubsonicActivity {
 			editor.putBoolean(Constants.PREFERENCES_KEY_OFFLINE, false);
 
 			editor.putString(Constants.PREFERENCES_KEY_SERVER_NAME + 1, "Demo Server");
-			editor.putString(Constants.PREFERENCES_KEY_SERVER_URL + 1, "http://demo.subsonic.org");
-			editor.putString(Constants.PREFERENCES_KEY_USERNAME + 1, "android-guest");
-			editor.putString(Constants.PREFERENCES_KEY_PASSWORD + 1, "guest");
+			editor.putString(Constants.PREFERENCES_KEY_SERVER_URL + 1, "http://demo.navidrome.org");
+			editor.putString(Constants.PREFERENCES_KEY_USERNAME + 1, "demo");
+			editor.putString(Constants.PREFERENCES_KEY_PASSWORD + 1, "demo");
 			editor.putInt(Constants.PREFERENCES_KEY_SERVER_INSTANCE, 1);
 			editor.commit();
 		}
 		if(!prefs.contains(Constants.PREFERENCES_KEY_SERVER_COUNT)) {
 			SharedPreferences.Editor editor = prefs.edit();
-			editor.putInt(Constants.PREFERENCES_KEY_SERVER_COUNT, 3);
+			editor.putInt(Constants.PREFERENCES_KEY_SERVER_COUNT, 1);
 			editor.commit();
 		}
 	}
