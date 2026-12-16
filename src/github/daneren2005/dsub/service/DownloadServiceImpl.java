@@ -50,6 +50,7 @@ import java.util.List;
 import java.util.Timer;
 import java.util.TimerTask;
 
+import android.annotation.SuppressLint;
 import android.app.Service;
 import android.content.ComponentName;
 import android.content.Context;
@@ -337,6 +338,7 @@ public class DownloadServiceImpl extends Service implements DownloadService {
         }
         lifecycleSupport.serializeDownloadQueue();
     }
+
 	public synchronized void downloadBackground(List<MusicDirectory.Entry> songs, boolean save) {
 		for (MusicDirectory.Entry song : songs) {
 			DownloadFile downloadFile = new DownloadFile(this, song, save);
@@ -968,6 +970,7 @@ public class DownloadServiceImpl extends Service implements DownloadService {
 		boolean hide = playerState == PlayerState.STOPPED;
         Util.broadcastPlaybackStatusChange(this, (currentPlaying != null) ? currentPlaying.getSong() : null, playerState);
 
+
         this.playerState = playerState;
 		
 		if(playerState == STARTED) {
@@ -989,9 +992,13 @@ public class DownloadServiceImpl extends Service implements DownloadService {
 		mRemoteControl.setPlaybackState(playerState.getRemoteControlClientPlayState());
 
         if (playerState == STARTED) {
-            scrobbler.scrobble(this, currentPlaying, false);
+            scrobbler.reportPlayback(this, currentPlaying, Constants.PLAYBACK_PLAYING, mediaPlayer.getCurrentPosition());
+        } else if (playerState == PAUSED) {
+            scrobbler.reportPlayback(this, currentPlaying, Constants.PLAYBACK_PAUSED, mediaPlayer.getCurrentPosition());
+        } else if (playerState == STOPPED && playerState == IDLE) {
+            scrobbler.reportPlayback(this, currentPlaying, Constants.PLAYBACK_STOPPED, 0);
         } else if (playerState == COMPLETED) {
-            scrobbler.scrobble(this, currentPlaying, true);
+            scrobbler.reportPlayback(this, currentPlaying, Constants.PLAYBACK_STOPPED, mediaPlayer.getCurrentPosition());
         }
 		
 		if(playerState == STARTED && positionCache == null) {

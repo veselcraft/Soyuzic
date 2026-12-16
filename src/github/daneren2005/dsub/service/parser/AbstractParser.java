@@ -129,6 +129,8 @@ public abstract class AbstractParser {
             if (version != null) {
                 Util.setServerRestVersion(context, new Version(version));
             }
+            boolean openSubsonicSupport = getBoolean("openSubsonic");
+            Util.setServerOpenSubsonicSupport(context, openSubsonicSupport);
         }
         return name;
     }

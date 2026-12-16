@@ -79,6 +79,7 @@ public final class Constants {
 	public static final String PREFERENCES_KEY_SERVER_INTERNAL_URL = "serverInternalUrl";
 	public static final String PREFERENCES_KEY_SERVER_LOCAL_NETWORK_SSID = "serverLocalNetworkSSID";
 	public static final String PREFERENCES_KEY_SERVER_VERSION = "serverVersion";
+	public static final String PREFERENCES_KEY_SERVER_OPENSUBSONIC_SUPPORTED = "openSubSonicSupported";
 	public static final String PREFERENCES_KEY_TEST_CONNECTION = "serverTestConnection";
 	public static final String PREFERENCES_KEY_OPEN_BROWSER = "openBrowser";
     public static final String PREFERENCES_KEY_MUSIC_FOLDER_ID = "musicFolderId";
@@ -174,7 +175,16 @@ public final class Constants {
 	public static final String SYNC_ACCOUNT_STARRED_AUTHORITY = "github.daneren2005.dsub.starred.provider";
 	public static final String SYNC_ACCOUNT_MOST_RECENT_AUTHORITY = "github.daneren2005.dsub.mostrecent.provider";
 
-    // Number of free trial days for non-licensed servers.
+	// Protocol shenanigans
+	public static final String MEDIA_TYPE_SONG = "song";
+	public static final String MEDIA_TYPE_PODCAST = "podcast";
+
+	public static final String PLAYBACK_STARTING = "starting";
+	public static final String PLAYBACK_PLAYING = "playing";
+	public static final String PLAYBACK_PAUSED = "paused";
+	public static final String PLAYBACK_STOPPED = "stopped";
+
+	// Number of free trial days for non-licensed servers.
     public static final int FREE_TRIAL_DAYS = 30;
 
     // URL for project donations.

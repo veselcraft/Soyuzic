@@ -2,6 +2,8 @@ package github.daneren2005.dsub.service;
 
 import android.content.Context;
 import android.util.Log;
+
+import github.daneren2005.dsub.util.Constants;
 import github.daneren2005.dsub.util.Util;
 
 /**
@@ -17,6 +19,7 @@ public class Scrobbler {
     private String lastSubmission;
     private String lastNowPlaying;
 
+    @Deprecated
     public void scrobble(final Context context, final DownloadFile song, final boolean submission) {
         if (song == null || !Util.isScrobblingEnabled(context)) {
             return;
@@ -45,6 +48,28 @@ public class Scrobbler {
                     Log.i(TAG, "Scrobbled '" + (submission ? "submission" : "now playing") + "' for " + song);
                 } catch (Exception x) {
                     Log.i(TAG, "Failed to scrobble'" + (submission ? "submission" : "now playing") + "' for " + song, x);
+                }
+            }
+        }.start();
+    }
+
+    public void reportPlayback(final Context context, final DownloadFile song, final String state, final Integer position) {
+        if (song == null) {
+            return;
+        }
+        final String id = song.getSong().getId();
+
+        final boolean shouldBeSubmitted = !Util.isScrobblingEnabled(context);
+
+        new Thread("ReportPlayback " + song) {
+            @Override
+            public void run() {
+                MusicService service = MusicServiceFactory.getMusicService(context);
+                try {
+                    service.reportPlayback(id, Constants.MEDIA_TYPE_SONG, shouldBeSubmitted, position, state, context, null);
+                    Log.i(TAG, "Reported '" + state + "' for " + song);
+                } catch (Exception x) {
+                    Log.i(TAG, "Failed to report'" + state + "' for " + song, x);
                 }
             }
         }.start();

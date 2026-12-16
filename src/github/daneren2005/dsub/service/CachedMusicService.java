@@ -232,6 +232,11 @@ public class CachedMusicService implements MusicService {
         musicService.scrobble(id, submission, context, progressListener);
     }
 
+	@Override
+	public void reportPlayback(String id, String type, boolean submission, long time, String state, Context context, ProgressListener progressListener) throws Exception {
+		musicService.reportPlayback(id, type, submission, time, state, context, progressListener);
+	}
+
     @Override
     public MusicDirectory getAlbumList(String type, int size, int offset, Context context, ProgressListener progressListener) throws Exception {
         return musicService.getAlbumList(type, size, offset, context, progressListener);

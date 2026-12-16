@@ -266,6 +266,19 @@ public final class Util {
 		return version;
     }
 
+    public static void setServerOpenSubsonicSupport(Context context, boolean yeah) {
+		int instance = getActiveServer(context);
+		SharedPreferences.Editor editor = getPreferences(context).edit();
+		editor.putBoolean(Constants.PREFERENCES_KEY_SERVER_OPENSUBSONIC_SUPPORTED + instance, yeah);
+		editor.commit();
+	}
+
+	public static boolean isServerOpenSubsonicSupported(Context context) {
+		int instance = getActiveServer(context);
+		SharedPreferences prefs = getPreferences(context);;
+		return prefs.getBoolean(Constants.PREFERENCES_KEY_SERVER_OPENSUBSONIC_SUPPORTED + instance, false);
+	}
+
     public static void setSelectedMusicFolderId(Context context, String musicFolderId) {
         int instance = getActiveServer(context);
         SharedPreferences prefs = getPreferences(context);

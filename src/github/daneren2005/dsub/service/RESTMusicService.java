@@ -481,21 +481,25 @@ public class RESTMusicService implements MusicService {
         }
     }
 
-    @Override
+    @Override @Deprecated
     public void scrobble(String id, boolean submission, Context context, ProgressListener progressListener) throws Exception {
-		id = getOfflineSongId(id, context, progressListener);
-		scrobble(id, submission, 0, context, progressListener);
+        Log.w(TAG, "deprecated scrobble() invoked, plz fix m8");
+		// id = getOfflineSongId(id, context, progressListener);
+		// scrobble(id, submission, 0, context, progressListener);
     }
     
-    public void scrobble(String id, boolean submission, long time, Context context, ProgressListener progressListener) throws Exception {
-        checkServerVersion(context, "1.5", "Scrobbling not supported.");
-        Reader reader;
-        if(time > 0){
-        	checkServerVersion(context, "1.8", "Scrobbling with a time not supported.");
-        	reader = getReader(context, progressListener, "scrobble", null, Arrays.asList("id", "submission", "time"), Arrays.<Object>asList(id, submission, time));
+    public void reportPlayback(String id, String type, boolean submission, long time, String state, Context context, ProgressListener progressListener) throws Exception {
+        if (!Util.isServerOpenSubsonicSupported(context)) {
+            Log.i(TAG, "reportPlayback is not supported on this server, skipping...");
+            return;
         }
-        else
-        	reader = getReader(context, progressListener, "scrobble", null, Arrays.asList("id", "submission"), Arrays.<Object>asList(id, submission));
+        Reader reader;
+
+        reader = getReader(context, progressListener,
+                "reportPlayback", null,
+                Arrays.asList("mediaId", "mediaType", "positionMs", "state", "ignoreScrobble"),
+                Arrays.<Object>asList(id, type, time, state, !submission));
+
         try {
             new ErrorParser(context).parse(reader);
         } finally {
@@ -1146,7 +1150,7 @@ public class RESTMusicService implements MusicService {
 			String id = offline.getString(Constants.OFFLINE_SCROBBLE_ID + i, null);
 			long time = offline.getLong(Constants.OFFLINE_SCROBBLE_TIME + i, 0);
 			if(id != null) {
-				scrobble(id, true, time, context, progressListener);
+				//scrobble(id, true, time, context, progressListener);
 			} else {
 				String search = offline.getString(Constants.OFFLINE_SCROBBLE_SEARCH + i, "");
 				try{
@@ -1155,7 +1159,7 @@ public class RESTMusicService implements MusicService {
 					if(result.getSongs().size() == 1){
 						Log.i(TAG, "Query '" + search + "' returned song " + result.getSongs().get(0).getTitle() + " by " + result.getSongs().get(0).getArtist() + " with id " + result.getSongs().get(0).getId());
 						Log.i(TAG, "Scrobbling " + result.getSongs().get(0).getId() + " with time " + time);
-						scrobble(result.getSongs().get(0).getId(), true, time, context, progressListener);
+						//scrobble(result.getSongs().get(0).getId(), true, time, context, progressListener);
 					}
 					else{
 						throw new Exception("Song not found on server");
