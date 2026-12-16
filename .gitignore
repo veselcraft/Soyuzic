@@ -3,7 +3,5 @@
 local.properties
 .gradle/
 build/
-releases/
+release/
 private/
-app/build/*
-app/release/*

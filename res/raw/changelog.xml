@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <changelog>
+	<release version="4.4.0" versioncode="85" releasedate="16/12/2026">
+		<change>DSub renaissance. Forked from version 4.3.7 and rebranded to Soyuzic</change>
+		<change>Switched from Apache Ant to Gradle</change>
+		<change>Changed background picture to Honeycomb one on Holo theme</change>
+		<change>Chat is hidden by default</change>
+		<change>Implemented reportPlayback instead of scrobble (so offline scrobbles are broken, 'll fix it l8r)</change>
+		<change>Decades tab no longer cuts off on 2010s</change>
+		<change>On HTTPS connections, SNI now being sent</change>
+		<change>Added new strings to Russian</change>
+	</release>
 	<release version="4.3.7" versioncode="84" releasedate="1/22/2014">
 		<change>Add stats to genres for 4.9Beta3+ Servers</change>
 		<change>Fix stuck Last.FM notification if you use it to scrobble</change>

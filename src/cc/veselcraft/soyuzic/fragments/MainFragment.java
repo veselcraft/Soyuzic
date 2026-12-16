@@ -369,8 +369,8 @@ public class MainFragment extends SubsonicFragment {
 				protected void done(File logcat) {
 					Intent email = new Intent(android.content.Intent.ACTION_SEND);
 					email.setType("text/plain");
-					email.putExtra(Intent.EXTRA_EMAIL, new String[] {"dsub.android@gmail.com"});
-					email.putExtra(Intent.EXTRA_SUBJECT, "DSub " + version + " Error Logs");
+					email.putExtra(Intent.EXTRA_EMAIL, new String[] {"yo-soy+soyuzic@veselcraft.cc"}); // FIXME: hardcoded shit
+					email.putExtra(Intent.EXTRA_SUBJECT, "Soyuzic " + version + " Error Logs");
 					email.putExtra(Intent.EXTRA_TEXT, "Describe the problem here");
 					Uri attachment = Uri.fromFile(logcat);
 					email.putExtra(Intent.EXTRA_STREAM, attachment);

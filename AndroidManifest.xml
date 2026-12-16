@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-          package="github.daneren2005.dsub"
+          package="cc.veselcraft.soyuzic"
           android:installLocation="internalOnly"
           android:versionCode="84"
-          android:versionName="4.3.7">
+          android:versionName="4.4.0">
 
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
@@ -29,11 +29,11 @@
     <supports-screens android:anyDensity="true" android:xlargeScreens="true" android:largeScreens="true" android:normalScreens="true" android:smallScreens="true"/>
 
     <application android:label="@string/common.appname"
-    	android:backupAgent="github.daneren2005.dsub.util.SettingsBackupAgent"
+    	android:backupAgent="cc.veselcraft.soyuzic.util.SettingsBackupAgent"
     	android:icon="@drawable/launch"
     	android:theme="@style/Theme.DSub.Holo">
 
-		<activity android:name="github.daneren2005.dsub.activity.SubsonicFragmentActivity"
+		<activity android:name="cc.veselcraft.soyuzic.activity.SubsonicFragmentActivity"
 				  android:configChanges="orientation|keyboardHidden"
 				  android:launchMode="standard">
 			<intent-filter>
@@ -42,15 +42,15 @@
 			</intent-filter>
 		</activity>
 
-		<activity android:name="github.daneren2005.dsub.activity.DownloadActivity"
+		<activity android:name="cc.veselcraft.soyuzic.activity.DownloadActivity"
                   android:configChanges="keyboardHidden"
                   android:launchMode="singleTask"/>
 
-        <activity android:name="github.daneren2005.dsub.activity.SettingsActivity"
+        <activity android:name="cc.veselcraft.soyuzic.activity.SettingsActivity"
                   android:configChanges="orientation|keyboardHidden"
                   android:launchMode="singleTask"/>
 
-        <activity android:name="github.daneren2005.dsub.activity.VoiceQueryReceiverActivity"
+        <activity android:name="cc.veselcraft.soyuzic.activity.VoiceQueryReceiverActivity"
                   android:launchMode="singleTask">
             <intent-filter>
                 <action android:name="android.media.action.MEDIA_PLAY_FROM_SEARCH" />
@@ -58,7 +58,7 @@
             </intent-filter>
         </activity>
 
-        <activity android:name="github.daneren2005.dsub.activity.QueryReceiverActivity"
+        <activity android:name="cc.veselcraft.soyuzic.activity.QueryReceiverActivity"
                   android:launchMode="singleTask">
             <intent-filter>
                 <action android:name="android.intent.action.SEARCH"/>
@@ -66,9 +66,9 @@
             <meta-data android:name="android.app.searchable" android:resource="@xml/searchable"/>
         </activity>
 
-        <service android:name="github.daneren2005.dsub.service.DownloadServiceImpl"
+        <service android:name="cc.veselcraft.soyuzic.service.DownloadServiceImpl"
                  android:label="Subsonic Download Service"/>
-		<service android:name="github.daneren2005.dsub.service.sync.AuthenticatorService">
+		<service android:name="cc.veselcraft.soyuzic.service.sync.AuthenticatorService">
 			<intent-filter>
 				<action android:name="android.accounts.AccountAuthenticator"/>
 			</intent-filter>
@@ -76,7 +76,7 @@
 			<meta-data android:name="android.accounts.AccountAuthenticator"
 				android:resource="@xml/authenticator" />
 		</service>
-		<service android:name="github.daneren2005.dsub.service.sync.PlaylistSyncService"
+		<service android:name="cc.veselcraft.soyuzic.service.sync.PlaylistSyncService"
 			android:exported="true"
 			android:process=":sync">
 
@@ -86,7 +86,7 @@
 			<meta-data android:name="android.content.SyncAdapter"
 				android:resource="@xml/playlists_syncadapter" />
 		</service>
-		<service android:name="github.daneren2005.dsub.service.sync.PodcastSyncService"
+		<service android:name="cc.veselcraft.soyuzic.service.sync.PodcastSyncService"
 				 android:exported="true"
 				 android:process=":sync">
 
@@ -96,7 +96,7 @@
 			<meta-data android:name="android.content.SyncAdapter"
 					   android:resource="@xml/podcasts_syncadapter" />
 		</service>
-		<service android:name="github.daneren2005.dsub.service.sync.StarredSyncService"
+		<service android:name="cc.veselcraft.soyuzic.service.sync.StarredSyncService"
 				 android:exported="true"
 				 android:process=":sync">
 
@@ -106,7 +106,7 @@
 			<meta-data android:name="android.content.SyncAdapter"
 					   android:resource="@xml/starred_syncadapter" />
 		</service>
-		<service android:name="github.daneren2005.dsub.service.sync.MostRecentSyncService"
+		<service android:name="cc.veselcraft.soyuzic.service.sync.MostRecentSyncService"
 				 android:exported="true"
 				 android:process=":sync">
 
@@ -117,13 +117,13 @@
 					   android:resource="@xml/mostrecent_syncadapter" />
 		</service>
 
-        <receiver android:name="github.daneren2005.dsub.receiver.MediaButtonIntentReceiver">
+        <receiver android:name="cc.veselcraft.soyuzic.receiver.MediaButtonIntentReceiver">
             <intent-filter android:priority="999">
                 <action android:name="android.intent.action.MEDIA_BUTTON" />
             </intent-filter>
         </receiver>
 
-        <receiver android:name="github.daneren2005.dsub.receiver.BluetoothIntentReceiver">
+        <receiver android:name="cc.veselcraft.soyuzic.receiver.BluetoothIntentReceiver">
             <intent-filter>
                 <action android:name="android.bluetooth.a2dp.action.SINK_STATE_CHANGED"/>
 				<action android:name="android.bluetooth.headset.profile.action.CONNECTION_STATE_CHANGED"/> <!-- API Level 11 -->
@@ -132,14 +132,14 @@
             </intent-filter>
         </receiver>
 		
-		<receiver android:name="github.daneren2005.dsub.receiver.A2dpIntentReceiver">
+		<receiver android:name="cc.veselcraft.soyuzic.receiver.A2dpIntentReceiver">
 			<intent-filter>
 				<action android:name="android.music.playstatusrequest"/>
 			</intent-filter>
 		</receiver>
 
         <receiver
-			android:name="github.daneren2005.dsub.provider.DSubWidget4x1"
+			android:name="cc.veselcraft.soyuzic.provider.DSubWidget4x1"
 			android:label="@string/widget.4x1">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
@@ -147,7 +147,7 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/appwidget4x1"/>
         </receiver>
 		<receiver
-			android:name="github.daneren2005.dsub.provider.DSubWidget4x2"
+			android:name="cc.veselcraft.soyuzic.provider.DSubWidget4x2"
 			android:label="@string/widget.4x2">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
@@ -155,7 +155,7 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/appwidget4x2"/>
         </receiver>
 		<receiver
-			android:name="github.daneren2005.dsub.provider.DSubWidget4x3"
+			android:name="cc.veselcraft.soyuzic.provider.DSubWidget4x3"
 			android:label="@string/widget.4x3">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
@@ -163,7 +163,7 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/appwidget4x3"/>
         </receiver>
 		<receiver
-			android:name="github.daneren2005.dsub.provider.DSubWidget4x4"
+			android:name="cc.veselcraft.soyuzic.provider.DSubWidget4x4"
 			android:label="@string/widget.4x4">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
@@ -171,25 +171,25 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/appwidget4x4"/>
         </receiver>
 
-        <provider android:name="github.daneren2005.dsub.provider.DSubSearchProvider"
-                  android:authorities="github.daneren2005.dsub.provider.DSubSearchProvider"/>
-		<provider android:name="github.daneren2005.dsub.provider.PlaylistStubProvider"
-			android:authorities="github.daneren2005.dsub.playlists.provider"
+        <provider android:name="cc.veselcraft.soyuzic.provider.DSubSearchProvider"
+                  android:authorities="cc.veselcraft.soyuzic.provider.DSubSearchProvider"/>
+		<provider android:name="cc.veselcraft.soyuzic.provider.PlaylistStubProvider"
+			android:authorities="cc.veselcraft.soyuzic.playlists.provider"
 			android:label="Playlists"
 			android:exported="false"
 			android:syncable="true"/>
-		<provider android:name="github.daneren2005.dsub.provider.PodcastStubProvider"
-			android:authorities="github.daneren2005.dsub.podcasts.provider"
+		<provider android:name="cc.veselcraft.soyuzic.provider.PodcastStubProvider"
+			android:authorities="cc.veselcraft.soyuzic.podcasts.provider"
 			android:label="Podcasts"
 			android:exported="false"
 			android:syncable="true"/>
-		<provider android:name="github.daneren2005.dsub.provider.StarredStubProvider"
-				  android:authorities="github.daneren2005.dsub.starred.provider"
+		<provider android:name="cc.veselcraft.soyuzic.provider.StarredStubProvider"
+				  android:authorities="cc.veselcraft.soyuzic.starred.provider"
 				  android:label="Starred"
 				  android:exported="false"
 				  android:syncable="true"/>
-		<provider android:name="github.daneren2005.dsub.provider.MostRecentStubProvider"
-				  android:authorities="github.daneren2005.dsub.mostrecent.provider"
+		<provider android:name="cc.veselcraft.soyuzic.provider.MostRecentStubProvider"
+				  android:authorities="cc.veselcraft.soyuzic.mostrecent.provider"
 				  android:label="MostRecent"
 				  android:exported="false"
 				  android:syncable="true"/>
