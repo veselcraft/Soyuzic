@@ -39,7 +39,7 @@ import cc.veselcraft.soyuzic.service.MusicServiceFactory;
  * @author Sindre Mehus
  */
 public class DSubSearchProvider extends ContentProvider {
-	private static final String RESOURCE_PREFIX = "android.resource://github.daneren2005.dsub/";
+	private static final String RESOURCE_PREFIX = "android.resource://cc.veselcraft.soyuzic/";
 	private static final String[] COLUMNS = {"_id",
 			SearchManager.SUGGEST_COLUMN_TEXT_1,
 			SearchManager.SUGGEST_COLUMN_TEXT_2,

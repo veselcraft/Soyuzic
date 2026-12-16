@@ -195,7 +195,7 @@
 				  android:syncable="true"/>
 
         <meta-data android:name="android.app.default_searchable"
-                   android:value="github.daneren2005.dsub.activity.QueryReceiverActivity"/>
+                   android:value="cc.veselcraft.soyuzic.activity.QueryReceiverActivity"/>
                    
         <meta-data android:name="com.google.android.backup.api_key"
         	android:value="AEdPqrEAAAAIUhOMtwa_eG-f0oYUHnetl_Cz7cO9zae8ZXOK5w"/>

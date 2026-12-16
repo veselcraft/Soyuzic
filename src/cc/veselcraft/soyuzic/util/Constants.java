@@ -163,17 +163,17 @@ public final class Constants {
 	public static final String FRAGMENT_POSITION = "fragmentPosition";
 
     // Name of the preferences file.
-    public static final String PREFERENCES_FILE_NAME = "github.daneren2005.dsub_preferences";
-	public static final String OFFLINE_SYNC_NAME = "github.daneren2005.dsub.offline";
+    public static final String PREFERENCES_FILE_NAME = "cc.veselcraft.soyuzic_preferences";
+	public static final String OFFLINE_SYNC_NAME = "cc.veselcraft.soyuzic.offline";
 	public static final String OFFLINE_SYNC_DEFAULT = "syncDefaults";
 
 	// Account prefs
 	public static final String SYNC_ACCOUNT_NAME = "Subsonic Account";
-	public static final String SYNC_ACCOUNT_TYPE = "subsonic.org";
-	public static final String SYNC_ACCOUNT_PLAYLIST_AUTHORITY = "github.daneren2005.dsub.playlists.provider";
-	public static final String SYNC_ACCOUNT_PODCAST_AUTHORITY = "github.daneren2005.dsub.podcasts.provider";
-	public static final String SYNC_ACCOUNT_STARRED_AUTHORITY = "github.daneren2005.dsub.starred.provider";
-	public static final String SYNC_ACCOUNT_MOST_RECENT_AUTHORITY = "github.daneren2005.dsub.mostrecent.provider";
+	public static final String SYNC_ACCOUNT_TYPE = "cc.veselcraft.soyuzic";
+	public static final String SYNC_ACCOUNT_PLAYLIST_AUTHORITY = "cc.veselcraft.soyuzic.playlists.provider";
+	public static final String SYNC_ACCOUNT_PODCAST_AUTHORITY = "cc.veselcraft.soyuzic.podcasts.provider";
+	public static final String SYNC_ACCOUNT_STARRED_AUTHORITY = "cc.veselcraft.soyuzic.starred.provider";
+	public static final String SYNC_ACCOUNT_MOST_RECENT_AUTHORITY = "cc.veselcraft.soyuzic.mostrecent.provider";
 
 	// Protocol shenanigans
 	public static final String MEDIA_TYPE_SONG = "song";

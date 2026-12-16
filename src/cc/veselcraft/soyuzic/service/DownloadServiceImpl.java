@@ -76,12 +76,12 @@ public class DownloadServiceImpl extends Service implements DownloadService {
 
     private static final String TAG = DownloadServiceImpl.class.getSimpleName();
 
-    public static final String CMD_PLAY = "github.daneren2005.dsub.CMD_PLAY";
-    public static final String CMD_TOGGLEPAUSE = "github.daneren2005.dsub.CMD_TOGGLEPAUSE";
-    public static final String CMD_PAUSE = "github.daneren2005.dsub.CMD_PAUSE";
-    public static final String CMD_STOP = "github.daneren2005.dsub.CMD_STOP";
-    public static final String CMD_PREVIOUS = "github.daneren2005.dsub.CMD_PREVIOUS";
-    public static final String CMD_NEXT = "github.daneren2005.dsub.CMD_NEXT";
+    public static final String CMD_PLAY = "cc.veselcraft.soyuzic.CMD_PLAY";
+    public static final String CMD_TOGGLEPAUSE = "cc.veselcraft.soyuzic.CMD_TOGGLEPAUSE";
+    public static final String CMD_PAUSE = "cc.veselcraft.soyuzic.CMD_PAUSE";
+    public static final String CMD_STOP = "cc.veselcraft.soyuzic.CMD_STOP";
+    public static final String CMD_PREVIOUS = "cc.veselcraft.soyuzic.CMD_PREVIOUS";
+    public static final String CMD_NEXT = "cc.veselcraft.soyuzic.CMD_NEXT";
 
     
     private RemoteControlClientHelper mRemoteControl;
