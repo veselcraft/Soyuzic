@@ -59,7 +59,7 @@ public class Scrobbler {
         }
         final String id = song.getSong().getId();
 
-        final boolean shouldBeSubmitted = !Util.isScrobblingEnabled(context);
+        final boolean shouldBeSubmitted = Util.isScrobblingEnabled(context);
 
         new Thread("ReportPlayback " + song) {
             @Override

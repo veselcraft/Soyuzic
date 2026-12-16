@@ -93,7 +93,7 @@
 				android:title="@string/settings.chat_enabled"
 				android:summary="@string/settings.chat_enabled_summary"
 				android:key="chatEnabled"
-				android:defaultValue="true"/>
+				android:defaultValue="false"/>
 
 			<EditTextPreference
 				android:title="@string/settings.chat_refresh"

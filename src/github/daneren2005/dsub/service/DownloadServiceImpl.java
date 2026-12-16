@@ -995,7 +995,7 @@ public class DownloadServiceImpl extends Service implements DownloadService {
             scrobbler.reportPlayback(this, currentPlaying, Constants.PLAYBACK_PLAYING, mediaPlayer.getCurrentPosition());
         } else if (playerState == PAUSED) {
             scrobbler.reportPlayback(this, currentPlaying, Constants.PLAYBACK_PAUSED, mediaPlayer.getCurrentPosition());
-        } else if (playerState == STOPPED && playerState == IDLE) {
+        } else if (playerState == STOPPED || playerState == IDLE) {
             scrobbler.reportPlayback(this, currentPlaying, Constants.PLAYBACK_STOPPED, 0);
         } else if (playerState == COMPLETED) {
             scrobbler.reportPlayback(this, currentPlaying, Constants.PLAYBACK_STOPPED, mediaPlayer.getCurrentPosition());
