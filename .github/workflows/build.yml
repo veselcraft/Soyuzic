@@ -1,0 +1,64 @@
+name: Build Debug APKs
+
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    branches: [ "master" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout the repository
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Set up Java 8
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '8'
+
+      - name: Install Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y wget unzip lib32z1 lib32stdc++6
+
+      - name: Set up Android SDK - API 19 + Build Tools
+        run: |
+          cd $HOME
+          mkdir -p android-sdk-linux/cmdline-tools
+
+          wget https://dl.google.com/android/repository/commandlinetools-linux-6609375_latest.zip --quiet
+          unzip -q commandlinetools-linux-6609375_latest.zip -d android-sdk-linux/cmdline-tools/
+          mv android-sdk-linux/cmdline-tools/tools android-sdk-linux/cmdline-tools/latest
+          rm commandlinetools-linux-6609375_latest.zip
+
+          echo "ANDROID_HOME=$HOME/android-sdk-linux" >> $GITHUB_ENV
+          echo "ANDROID_SDK_ROOT=$HOME/android-sdk-linux" >> $GITHUB_ENV
+
+          mkdir -p ~/.android && touch ~/.android/repositories.cfg
+
+          SDKMANAGER="$HOME/android-sdk-linux/cmdline-tools/latest/bin/sdkmanager"
+          (while sleep 3; do echo "y"; done) | $SDKMANAGER --licenses
+          (while sleep 3; do echo "y"; done) | $SDKMANAGER "platforms;android-19" "build-tools;19.0.3"
+
+      - name: Configure local.properties
+        run: |
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+
+      - name: Build APKs with Gradle
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload universal APK
+        uses: actions/upload-artifact@v7
+        with:
+          path: build/outputs/apk/debug/*.apk
+          archive: false
+
