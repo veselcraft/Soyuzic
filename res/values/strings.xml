@@ -256,7 +256,7 @@
     <string name="settings.server_password">Password</string>
 	<string name="settings.server_open_browser">Open in browser</string>
     <string name="settings.cache_title">Music cache</string>
-    <string name="settings.preload_wifi">Songs to preload (Wifi)</string>
+    <string name="settings.preload_wifi">Songs to preload (Wi-Fi)</string>
 	<string name="settings.preload_mobile">Songs to preload (Mobile)</string>
     <string name="settings.cache_size">Cache size (MB)</string>
     <string name="settings.cache_location">Cache location</string>
@@ -438,7 +438,7 @@
 
     <string name="parser.reading">Reading from server.</string>
     <string name="parser.reading_done">Reading from server. Done!</string>
-    <string name="parser.upgrade_client">Incompatible versions. Please upgrade Soyuzic Android app.</string>
+    <string name="parser.upgrade_client">Incompatible versions. Please contact with Soyuzic developer.</string>
     <string name="parser.upgrade_server">Incompatible versions. Please upgrade Subsonic server.</string>
     <string name="parser.not_authenticated">Wrong username or password.</string>
     <string name="parser.not_authorized">Not authorized. Check user permissions in Subsonic server.</string>
