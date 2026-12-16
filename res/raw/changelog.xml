@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <changelog>
+	<release version="4.4.1" versioncode="86" releasedate="16/12/2026">
+		<change>Hotfix cuz of package rename</change>
+	</release>
 	<release version="4.4.0" versioncode="85" releasedate="16/12/2026">
 		<change>DSub renaissance. Forked from version 4.3.7 and rebranded to Soyuzic</change>
 		<change>Switched from Apache Ant to Gradle</change>
