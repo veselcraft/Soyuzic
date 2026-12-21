@@ -79,7 +79,6 @@ public interface MusicService {
 
     Lyrics getLyrics(String artist, String title, Context context, ProgressListener progressListener) throws Exception;
 
-    @Deprecated
     void scrobble(String id, boolean submission, Context context, ProgressListener progressListener) throws Exception;
 
     void reportPlayback(String id, String type, boolean submission, long time, String state, Context context, ProgressListener progressListener) throws Exception;
