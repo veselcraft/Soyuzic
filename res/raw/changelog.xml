@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <changelog>
+	<release version="4.4.2" versioncode="87" releasedate="23/12/2026">
+		<change>Synchronized lyrics support</change>
+		<change>New setting to hide bitrate from artist's name in playlist</change>
+		<change>Add "Go to Artist" and "Go to Album" actions on Now Playing screen</change>
+		<change>Offline scrobbling is now working again</change>
+	</release>
 	<release version="4.4.1" versioncode="86" releasedate="16/12/2026">
 		<change>Hotfix cuz of package rename</change>
 	</release>
