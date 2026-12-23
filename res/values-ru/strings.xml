@@ -440,5 +440,7 @@
     <string name="parser.server_error">Ошибка сервера: %s</string>
     <string name="settings.track_bitrate_title">Отображать битрейт</string>
     <string name="settings.track_bitrate_summary">Показывать битрейт и формат файла в списке после исполнителя</string>
+    <string name="download.open_artist">Перейти к исполнителю</string>
+    <string name="download.open_album">Перейти к альбому</string>
 
 </resources>

@@ -114,6 +114,8 @@ public class MusicDirectory implements Serializable {
         private String title;
         private String album;
         private String artist;
+        private String albumId;
+        private String artistId;
         private Integer track;
         private Integer year;
         private String genre;
@@ -216,6 +218,22 @@ public class MusicDirectory implements Serializable {
 
         public void setArtist(String artist) {
             this.artist = artist;
+        }
+
+        public String getAlbumId() {
+            return albumId;
+        }
+
+        public void setAlbumId(String album) {
+            this.albumId = album;
+        }
+
+        public String getArtistId() {
+            return artistId;
+        }
+
+        public void setArtistId(String artist) {
+            this.artistId = artist;
         }
 
         public Integer getTrack() {

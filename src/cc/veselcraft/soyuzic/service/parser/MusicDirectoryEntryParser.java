@@ -37,12 +37,14 @@ public class MusicDirectoryEntryParser extends AbstractParser {
         entry.setDirectory(getBoolean("isDir"));
         entry.setCoverArt(get("coverArt"));
         entry.setArtist(get("artist"));
+        entry.setArtistId(get("artistId"));
         entry.setStarred(get("starred") != null);
         entry.setYear(getInteger("year"));
         entry.setGenre(get("genre"));
 
         if (!entry.isDirectory()) {
             entry.setAlbum(get("album"));
+            entry.setAlbumId(get("albumId"));
             entry.setTrack(getInteger("track"));
             entry.setContentType(get("contentType"));
             entry.setSuffix(get("suffix"));

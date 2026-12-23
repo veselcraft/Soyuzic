@@ -32,6 +32,14 @@
         android:title="@string/download.show_downloading"/>
 
 	<item
+		android:id="@+id/menu_open_artist_page"
+		android:title="@string/download.open_artist"/>
+
+	<item
+		android:id="@+id/menu_open_album_page"
+		android:title="@string/download.open_album"/>
+
+	<item
 		android:id="@+id/menu_exit"
 		android:title="@string/menu.exit"/>
 </menu>

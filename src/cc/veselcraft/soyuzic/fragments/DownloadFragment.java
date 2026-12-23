@@ -582,6 +582,7 @@ public class DownloadFragment extends SubsonicFragment implements OnGestureListe
 	}
 
 	private boolean menuItemSelected(int menuItemId, final DownloadFile song) {
+		DownloadFile current = getDownloadService().getCurrentPlaying();
 		switch (menuItemId) {
 			case R.id.menu_show_album:
 				MusicDirectory.Entry entry = song.getSong();
@@ -706,6 +707,21 @@ public class DownloadFragment extends SubsonicFragment implements OnGestureListe
 			case R.id.menu_toggle_now_playing:
 				toggleNowPlaying();
 				context.supportInvalidateOptionsMenu();
+				return true;
+			case R.id.menu_open_artist_page:
+				Intent intentSwitch = new Intent(context, SubsonicFragmentActivity.class);
+				intentSwitch.putExtra(Constants.INTENT_EXTRA_VIEW_ALBUM, true);
+				intentSwitch.putExtra(Constants.INTENT_EXTRA_NAME_ID, current.getSong().getArtistId());
+				intentSwitch.putExtra(Constants.INTENT_EXTRA_NAME_NAME, current.getSong().getArtist());
+				intentSwitch.putExtra(Constants.INTENT_EXTRA_FRAGMENT_TYPE, "Artist");
+				startActivity(intentSwitch);
+				return true;
+			case R.id.menu_open_album_page:
+				Intent intentSwitchAlb = new Intent(context, SubsonicFragmentActivity.class);
+				intentSwitchAlb.putExtra(Constants.INTENT_EXTRA_VIEW_ALBUM, true);
+				intentSwitchAlb.putExtra(Constants.INTENT_EXTRA_NAME_ID, current.getSong().getAlbumId());
+				intentSwitchAlb.putExtra(Constants.INTENT_EXTRA_NAME_NAME, current.getSong().getAlbum());
+				startActivity(intentSwitchAlb);
 				return true;
 			case R.id.menu_toggle_timer:
 				if(getDownloadService().getSleepTimer()) {
