@@ -89,6 +89,7 @@ import cc.veselcraft.soyuzic.service.parser.SearchResult2Parser;
 import cc.veselcraft.soyuzic.service.parser.SearchResultParser;
 import cc.veselcraft.soyuzic.service.parser.ShareParser;
 import cc.veselcraft.soyuzic.service.parser.StarredListParser;
+import cc.veselcraft.soyuzic.service.parser.SyncLyricsParser;
 import cc.veselcraft.soyuzic.service.parser.VersionParser;
 import cc.veselcraft.soyuzic.service.ssl.SSLSocketFactory;
 import cc.veselcraft.soyuzic.service.ssl.TrustSelfSignedStrategy;
@@ -476,6 +477,16 @@ public class RESTMusicService implements MusicService {
         Reader reader = getReader(context, progressListener, "getLyrics", null, Arrays.asList("artist", "title"), Arrays.<Object>asList(artist, title));
         try {
             return new LyricsParser(context).parse(reader, progressListener);
+        } finally {
+            Util.close(reader);
+        }
+    }
+
+    @Override
+    public SyncLyrics[] getSynchronizedLyrics(MusicDirectory.Entry song, Context context, ProgressListener progressListener) throws Exception {
+        Reader reader = getReader(context, progressListener, "getLyricsBySongId", null, Arrays.asList("id"), Arrays.<Object>asList(song.getId()));
+        try {
+            return new SyncLyricsParser(context).parse(reader, progressListener);
         } finally {
             Util.close(reader);
         }

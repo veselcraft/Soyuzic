@@ -38,6 +38,7 @@ import cc.veselcraft.soyuzic.domain.PodcastChannel;
 import cc.veselcraft.soyuzic.domain.SearchCritera;
 import cc.veselcraft.soyuzic.domain.SearchResult;
 import cc.veselcraft.soyuzic.domain.Share;
+import cc.veselcraft.soyuzic.domain.SyncLyrics;
 import cc.veselcraft.soyuzic.domain.Version;
 import cc.veselcraft.soyuzic.util.CancellableTask;
 import cc.veselcraft.soyuzic.util.ProgressListener;
@@ -78,6 +79,8 @@ public interface MusicService {
 	void updatePlaylist(String id, String name, String comment, boolean pub, Context context, ProgressListener progressListener) throws Exception;
 
     Lyrics getLyrics(String artist, String title, Context context, ProgressListener progressListener) throws Exception;
+
+    SyncLyrics[] getSynchronizedLyrics(MusicDirectory.Entry song, Context context, ProgressListener progressListener) throws Exception;
 
     void scrobble(String id, boolean submission, Context context, ProgressListener progressListener) throws Exception;
 

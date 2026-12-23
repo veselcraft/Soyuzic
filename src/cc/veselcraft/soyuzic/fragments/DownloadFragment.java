@@ -11,7 +11,6 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
-import android.graphics.Typeface;
 import android.os.Bundle;
 import android.os.Handler;
 import android.util.Log;
@@ -45,6 +44,7 @@ import cc.veselcraft.soyuzic.domain.MusicDirectory;
 import cc.veselcraft.soyuzic.domain.PlayerState;
 import cc.veselcraft.soyuzic.domain.RemoteControlState;
 import cc.veselcraft.soyuzic.domain.RepeatMode;
+import cc.veselcraft.soyuzic.domain.SyncLyrics;
 import cc.veselcraft.soyuzic.service.DownloadFile;
 import cc.veselcraft.soyuzic.service.DownloadService;
 import cc.veselcraft.soyuzic.service.MusicService;
@@ -52,6 +52,7 @@ import cc.veselcraft.soyuzic.service.MusicServiceFactory;
 import cc.veselcraft.soyuzic.util.Constants;
 import cc.veselcraft.soyuzic.util.SilentBackgroundTask;
 import cc.veselcraft.soyuzic.view.FadeOutAnimation;
+import cc.veselcraft.soyuzic.view.LyricsView;
 import cc.veselcraft.soyuzic.view.SongView;
 import cc.veselcraft.soyuzic.util.Util;
 import cc.veselcraft.soyuzic.view.VisualizerView;
@@ -90,13 +91,14 @@ public class DownloadFragment extends SubsonicFragment implements OnGestureListe
 	private ImageButton repeatButton;
 	private Button equalizerButton;
 	private Button visualizerButton;
-	private Button jukeboxButton;
+	private Button lyricsButton;
 	private View toggleListButton;
 	private ImageButton starButton;
 	private ImageButton bookmarkButton;
 	private View mainLayout;
 	private ScheduledExecutorService executorService;
 	private DownloadFile currentPlaying;
+	private LyricsView lyricsView;
 	private long currentRevision;
 	private int swipeDistance;
 	private int swipeVelocity;
@@ -172,8 +174,9 @@ public class DownloadFragment extends SubsonicFragment implements OnGestureListe
 		repeatButton = (ImageButton)rootView.findViewById(R.id.download_repeat);
 		equalizerButton = (Button)rootView.findViewById(R.id.download_equalizer);
 		visualizerButton = (Button)rootView.findViewById(R.id.download_visualizer);
-		jukeboxButton = (Button)rootView.findViewById(R.id.download_jukebox);
+		lyricsButton = (Button)rootView.findViewById(R.id.download_snclyrics);
 		bookmarkButton = (ImageButton) rootView.findViewById(R.id.download_bookmark);
+		lyricsView = (LyricsView)rootView.findViewById(R.id.download_lyrics_listview);
 		LinearLayout visualizerViewLayout = (LinearLayout)rootView.findViewById(R.id.download_visualizer_view_layout);
 		toggleListButton =rootView.findViewById(R.id.download_toggle_list);
 
@@ -205,7 +208,7 @@ public class DownloadFragment extends SubsonicFragment implements OnGestureListe
 		startButton.setOnTouchListener(touchListener);
 		equalizerButton.setOnTouchListener(touchListener);
 		visualizerButton.setOnTouchListener(touchListener);
-		jukeboxButton.setOnTouchListener(touchListener);
+		lyricsButton.setOnTouchListener(touchListener);
 		bookmarkButton.setOnTouchListener(touchListener);
 		emptyTextView.setOnTouchListener(touchListener);
 		albumArtImageView.setOnTouchListener(touchListener);
@@ -377,14 +380,17 @@ public class DownloadFragment extends SubsonicFragment implements OnGestureListe
 			}
 		});
 
-		jukeboxButton.setOnClickListener(new View.OnClickListener() {
+		lyricsButton.setOnClickListener(new View.OnClickListener() {
 			@Override
 			public void onClick(View view) {
-				boolean jukeboxEnabled = !getDownloadService().isRemoteEnabled();
-				getDownloadService().setRemoteEnabled(jukeboxEnabled ? RemoteControlState.JUKEBOX_SERVER : RemoteControlState.LOCAL);
-				updateButtons();
-				Util.toast(context, jukeboxEnabled ? R.string.download_jukebox_on : R.string.download_jukebox_off, false);
-				setControlsVisible(true);
+                boolean open = playlistFlipper.getDisplayedChild() == 2;
+                if (open == false && lyricsView.isLyricsLoaded() == false) {
+                	Util.toast(context, R.string.lyrics_nomatch);
+                	return;
+				}
+				playlistFlipper.setInAnimation(AnimationUtils.loadAnimation(context, R.anim.push_down_in));
+				playlistFlipper.setOutAnimation(AnimationUtils.loadAnimation(context, R.anim.push_down_out));
+                playlistFlipper.setDisplayedChild(open ? 0 : 2);
 			}
 		});
 
@@ -467,6 +473,19 @@ public class DownloadFragment extends SubsonicFragment implements OnGestureListe
 			public void remove(int which) {
 				getDownloadService().remove(which);
 				onDownloadListChanged();
+			}
+		});
+
+		lyricsView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+			@Override
+			public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+				DownloadService service = getDownloadService();
+				DownloadFile current = service == null ? null : service.getCurrentPlaying();
+				if (current == null) return;
+				if (!current.isWorkDone() && !service.isRemoteEnabled()) return;
+
+				SyncLyrics line = (SyncLyrics) parent.getItemAtPosition(position);
+				service.seekTo((int) line.Interval);
 			}
 		});
 
@@ -825,8 +844,8 @@ public class DownloadFragment extends SubsonicFragment implements OnGestureListe
 			visualizerButton.setTextColor(visualizerView.isActive() ? COLOR_BUTTON_ENABLED : COLOR_BUTTON_DISABLED);
 		}
 
-		boolean jukeboxEnabled = getDownloadService() != null && getDownloadService().isRemoteEnabled();
-		jukeboxButton.setTextColor(jukeboxEnabled ? COLOR_BUTTON_ENABLED : COLOR_BUTTON_DISABLED);
+		//boolean jukeboxEnabled = getDownloadService() != null && getDownloadService().isRemoteEnabled();
+		//lyricsButton.setTextColor(jukeboxEnabled ? COLOR_BUTTON_ENABLED : COLOR_BUTTON_DISABLED);
 		
 		if(Util.isOffline(context)) {
 			bookmarkButton.setVisibility(View.GONE);
@@ -1048,11 +1067,13 @@ public class DownloadFragment extends SubsonicFragment implements OnGestureListe
 					getImageLoader().loadImage(albumArtImageView, song, true, true);
 					starButton.setImageResource(song.isStarred() ? android.R.drawable.btn_star_big_on : android.R.drawable.btn_star_big_off);
 					setSubtitle(context.getResources().getString(R.string.download_playing_out_of, currentPlayingIndex, currentPlayingSize));
+					loadLyrics(song);
 				} else {
 					songTitleTextView.setText(null);
 					getImageLoader().loadImage(albumArtImageView, null, true, false);
 					starButton.setImageResource(android.R.drawable.btn_star_big_off);
 					setSubtitle(null);
+					loadLyrics(null);
 				}
 				onCurrentChangedTask = null;
 				if(onProgressChangedTask != null) {
@@ -1064,6 +1085,25 @@ public class DownloadFragment extends SubsonicFragment implements OnGestureListe
 		if(onDownloadListChangedTask == null) {
 			onCurrentChangedTask.execute();
 		}
+	}
+
+	private void loadLyrics(final MusicDirectory.Entry song) {
+        if (song == null) {
+            lyricsView.setLyrics(null);
+            return;
+        }
+
+        new SilentBackgroundTask<SyncLyrics[]>(context) {
+            @Override
+            protected SyncLyrics[] doInBackground() throws Throwable {
+                return MusicServiceFactory.getMusicService(context).getSynchronizedLyrics(song, context, null);
+            }
+
+            @Override
+            protected void done (SyncLyrics[] result) {
+                lyricsView.setLyrics(result);
+            }
+        }.execute();
 	}
 
 	private void onProgressChanged() {
@@ -1103,6 +1143,9 @@ public class DownloadFragment extends SubsonicFragment implements OnGestureListe
 					progressBar.setMax(millisTotal == 0 ? 100 : millisTotal); // Work-around for apparent bug.
 					if(!seekInProgress) {
 						progressBar.setProgress(millisPlayed);
+					}
+					if(lyricsView.isLyricsLoaded()) {
+						lyricsView.setActive(millisPlayed);
 					}
 					progressBar.setEnabled(currentPlaying.isWorkDone() || isJukeboxEnabled);
 				} else {
@@ -1154,7 +1197,7 @@ public class DownloadFragment extends SubsonicFragment implements OnGestureListe
 						break;
 				}
 
-				jukeboxButton.setTextColor(isJukeboxEnabled ? COLOR_BUTTON_ENABLED : COLOR_BUTTON_DISABLED);
+				//lyricsButton.setTextColor(isJukeboxEnabled ? COLOR_BUTTON_ENABLED : COLOR_BUTTON_DISABLED);
 				onProgressChangedTask = null;
 			}
 		};

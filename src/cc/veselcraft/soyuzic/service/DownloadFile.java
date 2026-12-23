@@ -23,6 +23,8 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.io.OutputStreamWriter;
+import java.io.Writer;
 
 import android.content.Context;
 import android.net.wifi.WifiManager;
@@ -30,9 +32,11 @@ import android.os.PowerManager;
 import android.util.DisplayMetrics;
 import android.util.Log;
 import cc.veselcraft.soyuzic.domain.MusicDirectory;
+import cc.veselcraft.soyuzic.domain.SyncLyrics;
 import cc.veselcraft.soyuzic.service.parser.SubsonicRESTException;
 import cc.veselcraft.soyuzic.util.CancellableTask;
 import cc.veselcraft.soyuzic.util.FileUtil;
+import cc.veselcraft.soyuzic.util.LRCParser;
 import cc.veselcraft.soyuzic.util.Util;
 import cc.veselcraft.soyuzic.util.CacheCleaner;
 import org.apache.http.Header;
@@ -337,6 +341,7 @@ public class DownloadFile {
 					}
 
 					downloadAndSaveCoverArt(musicService);
+                    downloadAndSaveSyncredLyrics(musicService);
 				}
 
 				if(isPlaying) {
@@ -403,6 +408,28 @@ public class DownloadFile {
                 }
             } catch (Exception x) {
                 Log.e(TAG, "Failed to get cover art.", x);
+            }
+        }
+
+        private void downloadAndSaveSyncredLyrics(MusicService musicService) throws Exception {
+            try {
+                File lrc = new File(saveFile.getPath() + ".lrc");
+                if (lrc.exists())
+                {
+                    Log.i(TAG, "Lyrics already downloaded, skipping");
+                    return;
+                }
+                SyncLyrics[] lines = musicService.getSynchronizedLyrics(song, context, null);
+                if (lines == null || lines.length == 0) {
+                    Log.i(TAG, "Lyrics not available, skipping");
+                    return;
+                } else {
+                    Writer out = new OutputStreamWriter(new FileOutputStream(lrc), "UTF-8");
+                    out.write(LRCParser.generate(lines));
+                    out.close();
+                }
+            } catch (Exception x) {
+                Log.e(TAG, "Failed to get synchronized lyrics.", x);
             }
         }
 

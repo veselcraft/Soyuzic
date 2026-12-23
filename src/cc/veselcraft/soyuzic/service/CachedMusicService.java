@@ -43,6 +43,7 @@ import cc.veselcraft.soyuzic.domain.PodcastChannel;
 import cc.veselcraft.soyuzic.domain.SearchCritera;
 import cc.veselcraft.soyuzic.domain.SearchResult;
 import cc.veselcraft.soyuzic.domain.Share;
+import cc.veselcraft.soyuzic.domain.SyncLyrics;
 import cc.veselcraft.soyuzic.domain.Version;
 import cc.veselcraft.soyuzic.util.CancellableTask;
 import cc.veselcraft.soyuzic.util.ProgressListener;
@@ -226,6 +227,11 @@ public class CachedMusicService implements MusicService {
     public Lyrics getLyrics(String artist, String title, Context context, ProgressListener progressListener) throws Exception {
         return musicService.getLyrics(artist, title, context, progressListener);
     }
+
+	@Override
+	public SyncLyrics[] getSynchronizedLyrics(MusicDirectory.Entry song, Context context, ProgressListener progressListener) throws Exception {
+		return musicService.getSynchronizedLyrics(song, context, progressListener);
+	}
 
     @Override
     public void scrobble(String id, boolean submission, Context context, ProgressListener progressListener) throws Exception {

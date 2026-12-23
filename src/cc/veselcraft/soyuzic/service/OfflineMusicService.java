@@ -22,6 +22,7 @@ import java.io.File;
 import java.io.Reader;
 import java.io.FileReader;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.LinkedList;
@@ -46,8 +47,11 @@ import cc.veselcraft.soyuzic.domain.Playlist;
 import cc.veselcraft.soyuzic.domain.PodcastChannel;
 import cc.veselcraft.soyuzic.domain.SearchCritera;
 import cc.veselcraft.soyuzic.domain.SearchResult;
+import cc.veselcraft.soyuzic.domain.SyncLyrics;
+import cc.veselcraft.soyuzic.service.parser.SyncLyricsParser;
 import cc.veselcraft.soyuzic.util.Constants;
 import cc.veselcraft.soyuzic.util.FileUtil;
+import cc.veselcraft.soyuzic.util.LRCParser;
 import cc.veselcraft.soyuzic.util.ProgressListener;
 import cc.veselcraft.soyuzic.util.Util;
 import java.io.*;
@@ -464,6 +468,25 @@ public class OfflineMusicService extends RESTMusicService {
     public Lyrics getLyrics(String artist, String title, Context context, ProgressListener progressListener) throws Exception {
         throw new OfflineException("Lyrics not available in offline mode");
     }
+
+    @Override
+	public SyncLyrics[] getSynchronizedLyrics(MusicDirectory.Entry song, Context context, ProgressListener progressListener) throws Exception {
+		String buffer = "";
+		try {
+			String filename = song.getId().replaceFirst("\\.complete(?=\\.[^.]+$)", "") + ".lrc";
+			File lrc = new File(filename);
+			FileInputStream str = new FileInputStream(lrc);
+			BufferedReader myReader = new BufferedReader(new InputStreamReader(str));
+			SyncLyrics[] lyrics = LRCParser.read(myReader);
+			return lyrics;
+		} catch (FileNotFoundException e) {
+			Log.i(TAG, "LRC for " + song.getId() + " not found, skipping");
+			return null;
+		} catch (Exception e) {
+			Log.e(TAG, "something went wrong on getSynchronizedLyrics: " + e);
+			throw e;
+		}
+	}
 
     @Override
     public void scrobble(String id, boolean submission, Context context, ProgressListener progressListener) throws Exception {

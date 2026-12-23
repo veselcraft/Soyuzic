@@ -1026,7 +1026,7 @@ public class DownloadServiceImpl extends Service implements DownloadService {
 					if(mediaPlayer != null && playerState == STARTED) {
 						cachedPosition = mediaPlayer.getCurrentPosition();
 					}
-					Thread.sleep(1000L);
+					Thread.sleep(200L);
 				}
 				catch(Exception e) {
 					Log.w(TAG, "Crashed getting current position", e);
