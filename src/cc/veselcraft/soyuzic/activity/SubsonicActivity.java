@@ -54,6 +54,7 @@ import android.widget.ListView;
 import android.widget.Spinner;
 
 import cc.veselcraft.soyuzic.R;
+import cc.veselcraft.soyuzic.fragments.DownloadFragment;
 import cc.veselcraft.soyuzic.fragments.SearchFragment;
 import cc.veselcraft.soyuzic.fragments.SubsonicFragment;
 import cc.veselcraft.soyuzic.service.DownloadService;
@@ -469,6 +470,10 @@ public class SubsonicActivity extends ActionBarActivity implements OnItemSelecte
 	}
 
 	public boolean onBackPressedSupport() {
+		if (currentFragment instanceof DownloadFragment && ((DownloadFragment) currentFragment).closeLyrics()) {
+			return false;
+		}
+
 		if(backStack.size() > 0) {
 			removeCurrent();
 			return false;

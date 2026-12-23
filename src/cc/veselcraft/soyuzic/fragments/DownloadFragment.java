@@ -18,6 +18,7 @@ import android.view.ContextMenu;
 import android.view.Display;
 import android.view.GestureDetector;
 import android.view.GestureDetector.OnGestureListener;
+import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -1378,6 +1379,17 @@ public class DownloadFragment extends SubsonicFragment implements OnGestureListe
 		nowPlaying = !nowPlaying;
 		setTitle(nowPlaying ? "Now Playing" : "Downloading");
 		onDownloadListChanged(true);
+	}
+
+	public boolean closeLyrics() {
+		boolean open = playlistFlipper.getDisplayedChild() == 2;
+		if (open == false) {
+			return false;
+		}
+		playlistFlipper.setInAnimation(AnimationUtils.loadAnimation(context, R.anim.push_down_in));
+		playlistFlipper.setOutAnimation(AnimationUtils.loadAnimation(context, R.anim.push_down_out));
+		playlistFlipper.setDisplayedChild(0);
+		return true;
 	}
 
 	@Override
