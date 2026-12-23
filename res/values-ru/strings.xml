@@ -438,5 +438,7 @@
     <string name="settings.custom_sort">Пользовательская сортировка</string>
     <string name="settings.custom_sort_summary">Отсортировать списки каталогов, чтобы они были правильно отсортированы по номерам дисков. Это мешает серверам сортировать альбомы по году.</string>
     <string name="parser.server_error">Ошибка сервера: %s</string>
+    <string name="settings.track_bitrate_title">Отображать битрейт</string>
+    <string name="settings.track_bitrate_summary">Показывать битрейт и формат файла в списке после исполнителя</string>
 
 </resources>

@@ -279,6 +279,8 @@
 	<string name="settings.theme_fullscreen_summary">Hide as many UI elements as Android will allow</string>
 	<string name="settings.track_title">Display Track #</string>
 	<string name="settings.track_summary">Display Track # in front of songs if one exists</string>
+	<string name="settings.track_bitrate_title">Display Bitrate</string>
+	<string name="settings.track_bitrate_summary">Display Bitrate and File Format in list after Artist\'s name</string>
 	<string name="settings.custom_sort">Custom Sort</string>
 	<string name="settings.custom_sort_summary">Sort directory listings to properly sort by disc number.  Interferes with the servers sort albums by year.</string>
     <string name="settings.network_title">Network</string>

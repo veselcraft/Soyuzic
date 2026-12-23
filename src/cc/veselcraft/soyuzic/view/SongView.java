@@ -115,19 +115,17 @@ public class SongView extends UpdateView implements Checkable {
 			else if(song.getArtist() != null) {
 				artist.append(song.getArtist());
 			}
-			
+			// displayBitrate
 			String status = (song instanceof PodcastEpisode) ? ((PodcastEpisode)song).getStatus() : "";
-			artist.append(" (");
 			if("error".equals(status)) {
-				artist.append(getContext().getString(R.string.song_details_error));
+				artist.append(" (" + getContext().getString(R.string.song_details_error) + ")");
 			} else if("skipped".equals(status)) {
-				artist.append(getContext().getString(R.string.song_details_skipped));
+				artist.append(" (" + getContext().getString(R.string.song_details_skipped) + ")");
 			} else if("downloading".equals(status)) {
-				artist.append(getContext().getString(R.string.song_details_downloading));
-			} else {
-				artist.append(String.format(getContext().getString(R.string.song_details_all), bitRate == null ? "" : bitRate, fileFormat));
+				artist.append(" (" + getContext().getString(R.string.song_details_downloading) + ")");
+			} else if(Util.getPreferences(context).getBoolean("displayBitrate", true)) {
+				artist.append(" (" + String.format(getContext().getString(R.string.song_details_all), bitRate == null ? "" : bitRate, fileFormat) + ")");
 			}
-			artist.append(")");
 		} else {
 			artist.append(String.format(getContext().getString(R.string.song_details_all), bitRate == null ? "" : bitRate, fileFormat));
 		}

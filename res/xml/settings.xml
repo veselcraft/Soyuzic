@@ -44,6 +44,12 @@
 				android:defaultValue="false"/>
 
 			<CheckBoxPreference
+				android:title="@string/settings.track_bitrate_title"
+				android:summary="@string/settings.track_bitrate_summary"
+				android:key="displayBitrate"
+				android:defaultValue="true"/>
+
+			<CheckBoxPreference
 				android:title="@string/settings.hide_widget_title"
 				android:summary="@string/settings.hide_widget_summary"
 				android:key="hideWidget"
